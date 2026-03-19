@@ -1,0 +1,19 @@
+venv/
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.env
+data/
+raw_data/
+venv/
+*.csv
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.qmd
+# created by virtualenv automatically
+.venv/Lib
+.idea/NASA_fires_setup/fires_proceed_data/
