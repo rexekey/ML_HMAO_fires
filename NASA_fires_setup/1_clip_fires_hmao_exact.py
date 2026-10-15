@@ -55,11 +55,8 @@ def clip_fires_to_hmao(fires_csv_path: str,
     print(f"[{os.path.basename(fires_csv_path)}] готовый файл сохранён в:", out_path)
 
 
-def main():
-    clip_fires_to_hmao(fires_archive_path, hmao_path, out_archive_path)
-    clip_fires_to_hmao(fires_nrt_path, hmao_path, out_nrt_path)
 
+clip_fires_to_hmao(fires_archive_path, hmao_path, out_archive_path)
+clip_fires_to_hmao(fires_nrt_path, hmao_path, out_nrt_path)
 
-if __name__ == "__main__":
-    main()
 

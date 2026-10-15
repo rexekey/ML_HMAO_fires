@@ -17,3 +17,4 @@ venv/
 # created by virtualenv automatically
 .venv/Lib
 .idea/NASA_fires_setup/fires_proceed_data/
+*.zip

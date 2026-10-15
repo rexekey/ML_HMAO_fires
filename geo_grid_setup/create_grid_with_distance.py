@@ -1,7 +1,5 @@
 import geopandas as gpd
 import pandas as pd
-import numpy as np
-from shapely.ops import nearest_points
 
 # ==============================
 # 1. Пути к файлам
@@ -59,6 +57,5 @@ grid['dist_to_water_m'] = grid.geometry.distance(water_union)
 # ==============================
 # 6. Сохранение результата
 # ==============================
-print("Saving result...")
 grid.to_file(OUTPUT_PATH, driver="GeoJSON")
 

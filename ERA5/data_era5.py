@@ -57,7 +57,6 @@ os.makedirs(output_dir, exist_ok=True)
 # Функция скачивания
 # -----------------------------
 def download_month(period, variables, output_dir):
-    """Функция для скачивания одного месяца"""
     year = period.year
     month = period.month
     

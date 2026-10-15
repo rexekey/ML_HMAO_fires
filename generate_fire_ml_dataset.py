@@ -290,7 +290,7 @@ merged_df = pd.merge(
 # Убираем дубликаты колонок, если что
 merged_df = merged_df.loc[:, ~merged_df.columns.duplicated()]
 
-print(f"\n✅ Результат merge с новыми фичами: {len(merged_df)} строк × {len(merged_df.columns)} колонок")
+print(f"\n Результат merge с новыми фичами: {len(merged_df)} строк × {len(merged_df.columns)} колонок")
 print("Колонки:", merged_df.columns.tolist())
 
 # -----------------------------
@@ -416,7 +416,7 @@ merged_df["dominant_daynight_id"] = merged_df["dominant_daynight"].map({"D":0, "
 output_file = r".\data\ML_fire_dataset.csv"
 merged_df.to_csv(output_file, index=False)
 
-print(f"\n💾 Итоговый датасет сохранен: {output_file}") 
-print(f"📊 Размер: {len(merged_df):,} строк × {len(merged_df.columns)} колонок")
-print("\n🎉 Готово!")
+print(f"\n Итоговый датасет сохранен: {output_file}") 
+print(f" Размер: {len(merged_df):,} строк × {len(merged_df.columns)} колонок")
+print("\n Готово!")
 

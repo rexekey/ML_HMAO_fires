@@ -3,10 +3,6 @@ import geopandas as gpd
 from shapely import geometry as geom
 import matplotlib.pyplot as plt
 
-
-"""Отвизуализируем наши исходные данные границ округа"""
-
-
 gdf = gpd.read_file(r".\raw_data\RF_municipalitets_boundaries.json")
 hmao = gdf[gdf['name'] == "Khanty-Mansiy"]
 
@@ -64,14 +60,12 @@ for i in range(nx):
         all_geoms.append(cell)
         all_cols.append(i)
         all_rows.append(j)
-        # для полной сетки площадью считаем полную площадь (в CRS метрах)
-        # но для точности можно взять cell.area (оно тоже в м^2)
         all_area_km2.append(cell.area / 1e6)
 
         # если пересекается с регионом, добавляем в отдельную коллекцию и считаем реальную площадь (пересечения)
         if cell.intersects(region_m):
             inter = cell.intersection(region_m)
-            in_geoms.append(inter) # можно сохранить весь пересечённый полигон
+            in_geoms.append(inter)
             in_cols.append(i)
             in_rows.append(j)
             in_area_km2.append(inter.area / 1e6)

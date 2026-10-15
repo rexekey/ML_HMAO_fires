@@ -46,19 +46,19 @@ for col in grid_centroids_joined.columns:
 
 if district_col:
     grid[district_col] = grid_centroids_joined[district_col].values
-    print(f"\nИспользуем колонку для раскраски: {district_col}")
+    print(f"\n Используем колонку для раскраски: {district_col}")
 
 # 7. статистика
-print(f"\nКолонки в сетке: {list(grid.columns)}")
+print(f"\n Колонки в сетке: {list(grid.columns)}")
 if district_col:
     print(f"Квадратов с районом: {(~grid[district_col].isna()).sum()}")
     print(f"Квадратов без района: {grid[district_col].isna().sum()}")
 
 # 8. сохраняем результат (сетка с полигонами + подписанными районами)
 grid.to_file("../data/hmao_7km_grid_with_districts.geojson", driver="GeoJSON")
-print("\nСохранено в ../data/hmao_7km_grid_with_districts.geojson")
+print("\n Сохранено в ../data/hmao_7km_grid_with_districts.geojson")
 
-# 9. ВИЗУАЛИЗАЦИЯ с легендой справа
+# 9. визуализация с легендой справа
 fig, ax = plt.subplots(1, 1, figsize=(18, 10))
 
 # рисуем сетку с заливкой по районам
@@ -73,7 +73,7 @@ if district_col:
         legend=True,
         legend_kwds={
             "loc": "center left",
-            "bbox_to_anchor": (1, 0.5),  # вынести легенду за правый край
+            "bbox_to_anchor": (1, 0.5),  
             "fontsize": 10,
             "frameon": True,
             "title": "Муниципалитеты"
@@ -92,5 +92,4 @@ ax.grid(True, linestyle="--", alpha=0.3)
 
 plt.tight_layout()
 plt.savefig("hmao_grid_visualization.png", dpi=150, bbox_inches="tight")
-print("\nВизуализация сохранена в hmao_grid_visualization.png")
 plt.show()

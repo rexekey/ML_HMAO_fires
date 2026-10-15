@@ -8,3 +8,6 @@ cdsapi
 xgboost
 lightgbm
 xarray
+shap
+ee
+geemap.core

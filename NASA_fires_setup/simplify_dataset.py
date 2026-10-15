@@ -8,7 +8,7 @@ OUT_NRT_CSV     = "fires_proceed_data/fire_nrt_simple.csv"
 
 
 def simplify_archive():
-    df = pd.read_csv(RAW_ARCHIVE_CSV)  # у архивного файла такие же колонки: latitude, longitude, acq_date и т.д. [file:12]
+    df = pd.read_csv(RAW_ARCHIVE_CSV)  
 
     df_simple = df[[
         "latitude",
@@ -23,8 +23,7 @@ def simplify_archive():
 
 
 def simplify_nrt():
-    df = pd.read_csv(RAW_NRT_CSV)  # NRT тот же формат колонок, что и archive [file:12]
-
+    df = pd.read_csv(RAW_NRT_CSV) 
     df_simple = df[[
         "latitude",
         "longitude",
@@ -37,10 +36,7 @@ def simplify_nrt():
     print("Готово:", OUT_NRT_CSV)
 
 
-def main():
-    simplify_archive()
-    simplify_nrt()
 
+simplify_archive()
+simplify_nrt()
 
-if __name__ == "__main__":
-    main()
